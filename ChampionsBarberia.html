@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Champions Barber | Estilo y Excelencia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --dorado: #c5a059;
+            --negro-puro: #0a0a0a;
+            --negro-suave: #1a1a1a;
+            --blanco: #ffffff;
+            --gris: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--negro-puro);
+            color: var(--blanco);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        nav {
+            background: rgba(0,0,0,0.95);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--dorado);
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--dorado);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        /* Portada */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; letter-spacing: 2px; }
+        .hero p { color: var(--dorado); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        .section-title {
+            text-align: center;
+            color: var(--dorado);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 60px 0 30px;
+            font-size: 2rem;
+        }
+
+        /* Contenedor de Precios */
+        .container { padding: 0 10%; max-width: 1200px; margin: 0 auto; }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: var(--negro-suave);
+            padding: 25px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .category-card:hover { border-color: var(--dorado); }
+
+        .category-card h3 {
+            color: var(--dorado);
+            border-bottom: 1px solid var(--dorado);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px dashed #444;
+            padding: 12px 0;
+        }
+
+        .item-info small { color: var(--gris); display: block; font-size: 0.85rem; margin-top: 4px; }
+        .price { color: var(--dorado); font-weight: bold; font-size: 1.1rem; }
+
+        /* Agenda */
+        .agenda-section {
+            background: #111;
+            padding: 80px 10%;
+            margin-top: 60px;
+        }
+
+        .agenda-form {
+            max-width: 550px;
+            margin: 0 auto;
+            background: var(--negro-suave);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--dorado);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; color: var(--dorado); margin-bottom: 8px; font-weight: bold; }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            background: var(--dorado);
+            color: black;
+            padding: 18px;
+            border: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-enviar:hover { background: #e0b86d; transform: scale(1.02); }
+
+        /* Contacto */
+        .contacto-footer {
+            padding: 60px 10%;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .contact-item i { color: var(--dorado); font-size: 2rem; margin-bottom: 15px; }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gris);
+            border-top: 1px solid #222;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .container { padding: 0 5%; }
+            .agenda-form { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-text">CHAMPIONS BARBER</div>
+    </nav>
+
+    <header class="hero">
+        <h1>CHAMPIONS BARBER</h1>
+        <p>Estilo • Tradición • Excelencia</p>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Nuestra Lista de Precios</h2>
+        
+        <div class="menu-grid">
+            <div class="category-card">
+                <h3>COMBOS PREMIUM</h3>
+                <div class="item-row">
+                    <div class="item-info">
+                        <strong>PREMIUM</strong>
+                        <small>Corte, barba, cejas, limpieza facial, exfoliación, depilación nasal, mascarilla</small>
+                    </div>
+                    <span class="price">$50.000</span>
+                </div>
+                <div class="item-row">
+                    <div class="item-info">
+                        <strong>ESPECIAL</strong>
+                        <small>Corte, barba, cejas, mascarilla facial</small>
+                    </div>
+                    <span class="price">$30.000</span>
+                </div>
+                <div class="item-row">
+                    <div class="item-info">
+                        <strong>EXPRESS</strong>
+                        <small>Corte, barba, cejas</small>
+                    </div>
+                    <span class="price">$25.000</span>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <h3>SERVICIOS</h3>
+                <div class="item-row"><span>CORTE</span> <span class="price">$16.000</span></div>
+                <div class="item-row"><span>BARBA</span> <span class="price">$13.000</span></div>
+                <div class="item-row"><span>CEJAS</span> <span class="price">$6.000</span></div>
+                <div class="item-row"><span>CERQUILLO</span> <span class="price">$10.000</span></div>
+                <div class="item-row"><span>MASCARILLA</span> <span class="price">$5.000</span></div>
+                <div class="item-row"><span>LIMPIEZA FACIAL</span> <span class="price">$24.000</span></div>
+            </div>
+
+            <div class="category-card">
+                <h3>COMBINACIONES</h3>
+                <div class="item-row"><span>CORTE + CEJAS</span> <span class="price">$20.000</span></div>
+                <div class="item-row"><span>CORTE + BARBA</span> <span class="price">$23.000</span></div>
+                <div class="item-row"><span>CORTE + MASCARILLA</span> <span class="price">$20.000</span></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="agenda-section">
+        <h2 class="section-title" style="margin-top: 0;">Agenda tu Cita</h2>
+        <div class="agenda-form">
+            <form id="reservaForm">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Servicio deseado</label>
+                    <select id="servicio">
+                        <option value="Combo Premium ($50.000)">Combo Premium ($50.000)</option>
+                        <option value="Combo Especial ($30.000)">Combo Especial ($30.000)</option>
+                        <option value="Combo Express ($25.000)">Combo Express ($25.000)</option>
+                        <option value="Corte ($16.000)">Corte ($16.000)</option>
+                        <option value="Barba ($13.000)">Barba ($13.000)</option>
+                        <option value="Limpieza Facial ($24.000)">Limpieza Facial ($24.000)</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Fecha</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Hora</label>
+                        <input type="time" id="hora" min="09:00" max="20:00" required>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-enviar" onclick="enviarCita()">
+                    <i class="fab fa-whatsapp"></i> Reservar por WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="contacto-footer">
+        <h2 class="section-title" style="margin-top: 0;">Contacto y Ubicación</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <p>Ctg, Col #53-31<br>Cartagena, Colombia</p>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-instagram"></i>
+                <p>@championsbaber3315</p>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-facebook"></i>
+                <p>Champions Barber</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 CHAMPIONS BARBER - Todos los derechos reservados.
+    </footer>
+
+    <script>
+        function enviarCita() {
+            const nombre = document.getElementById('nombre').value;
+            const servicio = document.getElementById('servicio').value;
+            const fecha = document.getElementById('fecha').value;
+            const hora = document.getElementById('hora').value;
+            
+            if(!nombre || !fecha || !hora) {
+                alert("Por favor completa todos los campos para agendar.");
+                return;
+            }
+
+            const mensaje = `Hola *Champions Barber*, quiero agendar una cita:%0A%0A` +
+                            `👤 *Cliente:* ${nombre}%0A` +
+                            `✂️ *Servicio:* ${servicio}%0A` +
+                            `📅 *Fecha:* ${fecha}%0A` +
+                            `⏰ *Hora:* ${hora}%0A%0A¿Tienen disponibilidad?`;
+            
+            // Número de WhatsApp configurado
+            window.open(`https://wa.me/573148284157?text=${mensaje}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>
